@@ -170,7 +170,7 @@ app.post('/login', async (req, res) => {
   }
 
   const cleanUsername = username.trim();
-
+  //  find the user in the in-memory storage
   const user = users.find((u) => u.username === cleanUsername);
   if (!user) {
     return res.status(401).json({ error: 'User not found' });
@@ -197,6 +197,15 @@ app.post('/login', async (req, res) => {
     return res.status(500).json({ error: 'Internal server error' });
   }
 });
+
+
+
+
+
+
+
+
+
 // --- sign up functionality --------------
 app.post('/login', async (req, res) => {
   const { username, password } = req.body;
